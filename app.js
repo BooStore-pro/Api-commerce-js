@@ -3,7 +3,13 @@
 
   const LANGS = [
     ['ru', 'Русский'], ['en', 'English'], ['ua', 'Українська'],
-    ['pl', 'Polski'], ['de', 'Deutsch'], ['fr', 'Français'], ['es', 'Español']
+    ['pl', 'Polski'], ['de', 'Deutsch'], ['fr', 'Français'], ['es', 'Español'],
+    ['uz', 'O‘zbekcha']
+  ];
+  const FILTER_LANGS = [
+    ['', '—'], ['ru', 'Русский'], ['en', 'English'], ['ua', 'Українська'],
+    ['pl', 'Polski'], ['de', 'Deutsch'], ['fr', 'Français'], ['es', 'Español'],
+    ['it', 'Italiano'], ['kk', 'Қазақ'], ['be', 'Беларуская'], ['uz', 'O‘zbekcha']
   ];
   const CFG_KEY = 'boostore_js_config_v1';
 
@@ -950,7 +956,7 @@
         </div>
         <details style="margin-top:12px"><summary class="muted" style="cursor:pointer;font-size:12px">${esc(t('download_options'))}</summary>
           <div class="filters">
-            <div><label>${esc(t('lang_filter'))}</label><input data-opt="lang" type="text" value="${esc(o.lang || '')}"></div>
+            <div><label>${esc(t('lang_filter'))}</label><select data-opt="lang">${FILTER_LANGS.map(([code, label]) => `<option value="${code}"${(o.lang || '') === code ? ' selected' : ''}>${esc(label)}</option>`).join('')}</select></div>
             <div><label>${esc(t('search_filter'))}</label><input data-opt="search" type="text" value="${esc(o.search || '')}"></div>
             <div><label>${esc(t('category_filter'))}</label><input data-opt="category_id" type="text" value="${esc(o.category_id || '')}"></div>
             <div><label>${esc(t('id_min'))}</label><input data-opt="id_min" type="text" value="${esc(o.id_min || '')}"></div>
@@ -972,7 +978,9 @@
         <div id="filesHost"></div>
       </div>`;
     host.querySelectorAll('[data-opt]').forEach(inp => {
-      inp.addEventListener('input', () => { S.options[inp.getAttribute('data-opt')] = inp.value; });
+      const syncOpt = () => { S.options[inp.getAttribute('data-opt')] = inp.value; };
+      inp.addEventListener('input', syncOpt);
+      inp.addEventListener('change', syncOpt);
     });
     $('#btnDownload').addEventListener('click', downloadCurrent);
     $('#btnRefresh').addEventListener('click', loadFiles);

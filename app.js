@@ -937,6 +937,17 @@
   function renderModule() {
     const host = $('#moduleView');
     const o = S.options;
+    const optLbl = {
+      ru: { slug: 'Slug (точно, через запятую)', sku: 'SKU (точно, через запятую)', ids: 'ID (include, через запятую)', status: 'Статус (publish/draft/1/0)' },
+      en: { slug: 'Slug (exact, comma-separated)', sku: 'SKU (exact, comma-separated)', ids: 'IDs (include, comma-separated)', status: 'Status (publish/draft/1/0)' },
+      ua: { slug: 'Slug (точно, через кому)', sku: 'SKU (точно, через кому)', ids: 'ID (include, через кому)', status: 'Статус (publish/draft/1/0)' },
+      pl: { slug: 'Slug (dokładnie, po przecinku)', sku: 'SKU (dokładnie, po przecinku)', ids: 'ID (include, po przecinku)', status: 'Status (publish/draft/1/0)' },
+      de: { slug: 'Slug (exakt, durch Kommas getrennt)', sku: 'SKU (exakt, durch Kommas getrennt)', ids: 'IDs (include, durch Kommas getrennt)', status: 'Status (publish/draft/1/0)' },
+      fr: { slug: 'Slug (exact, séparé par des virgules)', sku: 'SKU (exact, séparé par des virgules)', ids: 'IDs (include, séparés par des virgules)', status: 'Statut (publish/draft/1/0)' },
+      es: { slug: 'Slug (exacto, separado por comas)', sku: 'SKU (exacto, separado por comas)', ids: 'IDs (include, separados por comas)', status: 'Estado (publish/draft/1/0)' },
+      uz: { slug: 'Slug (aniq, vergul bilan)', sku: 'SKU (aniq, vergul bilan)', ids: 'ID (include, vergul bilan)', status: 'Holat (publish/draft/1/0)' }
+    };
+    const L = optLbl[S.lang] || optLbl.en;
     host.innerHTML = `
       <div class="panel">
         <div class="toolbar">
@@ -961,6 +972,10 @@
             <div><label>${esc(t('category_filter'))}</label><input data-opt="category_id" type="text" value="${esc(o.category_id || '')}"></div>
             <div><label>${esc(t('id_min'))}</label><input data-opt="id_min" type="text" value="${esc(o.id_min || '')}"></div>
             <div><label>${esc(t('id_max'))}</label><input data-opt="id_max" type="text" value="${esc(o.id_max || '')}"></div>
+            <div><label>${esc(L.slug)}</label><input data-opt="slug" type="text" value="${esc(o.slug || '')}"></div>
+            ${S.module === 'products' ? `<div><label>${esc(L.sku)}</label><input data-opt="sku" type="text" value="${esc(o.sku || '')}"></div>` : ''}
+            <div><label>${esc(L.ids)}</label><input data-opt="include" type="text" value="${esc(o.include || '')}"></div>
+            <div><label>${esc(L.status)}</label><input data-opt="status" type="text" value="${esc(o.status || '')}"></div>
             <div><label>${esc(t('per_page'))}</label><input data-opt="per_page" type="number" min="1" max="2000" value="${esc(o.per_page || '')}"></div>
           </div>
         </details>

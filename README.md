@@ -21,6 +21,20 @@ For site styles, open the **Site CSS** section: download `style.css`, edit it an
 - Upload the changed files back to your site.
 - Use **All data** to download or upload all sections at once.
 
+## Download Filters
+
+Under **Download options** the filters are sent to the API and applied on the server (SQL), so only matching records are downloaded:
+
+- `lang` — content language;
+- `search` — text search by title/name/slug/SKU/description or exact ID;
+- `category_id` — category ID (or comma-separated list);
+- `id_min` / `id_max` — ID range;
+- `slug` — exact slug (comma-separated list allowed);
+- `sku` — exact product SKU (products section only);
+- `include` — comma-separated IDs to include;
+- `status` — `publish`/`1` (visible), `draft`/`0` (hidden), `any` (no filter);
+- `per_page` — records per request (1–2000).
+
 ## Notes
 
 - Downloaded files are stored in your site folder by data type.
